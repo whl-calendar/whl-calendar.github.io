@@ -123,6 +123,7 @@ function renderCalendar() {
 
     if (dayEvents?.length) {
       button.classList.add("has-show");
+      if (dayEvents.length > 1) button.classList.add("double-show");
       const markers = document.createElement("span");
       const dayShows = [...new Set(dayEvents.map((event) => event.show))];
       markers.className = "show-markers";
