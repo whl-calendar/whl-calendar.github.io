@@ -26,6 +26,15 @@ let currentMonthIndex = 0;
 let selectedShow = "all";
 let showColors = new Map();
 
+function clearElement(element) {
+  while (element.firstChild) element.removeChild(element.firstChild);
+}
+
+function replaceElementChildren(element, children) {
+  clearElement(element);
+  children.forEach((child) => element.appendChild(child));
+}
+
 function monthKey(dateText) {
   return dateText.slice(0, 7);
 }
@@ -45,7 +54,7 @@ function eventsForCurrentMonth() {
 function groupByDay(events) {
   return events.reduce((groups, event) => {
     const day = Number(event.date.slice(8, 10));
-    groups[day] ??= [];
+    if (!groups[day]) groups[day] = [];
     groups[day].push(event);
     return groups;
   }, {});
@@ -63,8 +72,9 @@ function showDetail(day, button, events) {
   detailMonth.textContent = `${month}月`;
   detailDay.textContent = String(day).padStart(2, "0");
   detailWeekday.textContent = weekdays[new Date(year, month - 1, day).getDay()];
-  detailTimes.replaceChildren(
-    ...events.map((event) => {
+  replaceElementChildren(
+    detailTimes,
+    events.map((event) => {
       const wrapper = document.createElement("div");
       const time = document.createElement("span");
       const info = document.createElement("p");
@@ -74,7 +84,8 @@ function showDetail(day, button, events) {
       time.textContent = event.time;
       info.className = "event-name";
       info.textContent = `《${event.show}》${event.role ? ` · ${event.role}` : ""}${event.venue ? ` · ${event.venue}` : ""}`;
-      wrapper.append(time, info);
+      wrapper.appendChild(time);
+      wrapper.appendChild(info);
       return wrapper;
     }),
   );
@@ -94,7 +105,7 @@ function renderCalendar() {
   let firstShowButton = null;
   let firstShowDay = null;
 
-  calendar.replaceChildren();
+  clearElement(calendar);
   calendar.setAttribute("aria-label", `${year}年${month}月日历`);
   calendarTitle.textContent = `${year}年${month}月`;
   heroMonth.textContent = `${monthNames[monthIndex]} · ${year}`;
@@ -116,12 +127,12 @@ function renderCalendar() {
     button.className = "calendar-day";
     number.className = "day-number";
     number.textContent = String(day);
-    button.append(number);
+    button.appendChild(number);
 
     if (isCurrentMonth) button.classList.add("current-month");
     if (date.toDateString() === today.toDateString()) button.classList.add("today");
 
-    if (dayEvents?.length) {
+    if (dayEvents && dayEvents.length) {
       button.classList.add("has-show");
       if (dayEvents.length > 1) button.classList.add("double-show");
       const markers = document.createElement("span");
@@ -132,9 +143,9 @@ function renderCalendar() {
         const marker = document.createElement("i");
         marker.className = "show-marker";
         marker.style.setProperty("--show-color", showColors.get(show));
-        markers.append(marker);
+        markers.appendChild(marker);
       });
-      button.append(markers);
+      button.appendChild(markers);
       button.setAttribute("aria-label", `${month}月${day}日，${dayEvents.map((event) => `${event.time}《${event.show}》`).join("、")}`);
       button.addEventListener("click", () => showDetail(day, button, dayEvents));
       if (!firstShowButton) {
@@ -145,7 +156,7 @@ function renderCalendar() {
       button.disabled = true;
       button.setAttribute("aria-label", isCurrentMonth ? `${month}月${day}日，无演出` : `${day}日，非本月`);
     }
-    calendar.append(button);
+    calendar.appendChild(button);
   }
 
   if (firstShowButton) {
@@ -154,7 +165,7 @@ function renderCalendar() {
     detailMonth.textContent = `${month}月`;
     detailDay.textContent = "--";
     detailWeekday.textContent = "本月暂无演出";
-    detailTimes.replaceChildren();
+    clearElement(detailTimes);
   }
 }
 
@@ -170,9 +181,10 @@ function buildFilters() {
     legendItem.className = "legend-item";
     legendDot.className = "legend-dot";
     legendDot.style.setProperty("--show-color", showColors.get(show));
-    legendItem.append(legendDot, show);
-    showFilter.append(option);
-    showLegend.append(legendItem);
+    legendItem.appendChild(legendDot);
+    legendItem.appendChild(document.createTextNode(show));
+    showFilter.appendChild(option);
+    showLegend.appendChild(legendItem);
   });
 }
 

@@ -35,6 +35,7 @@ textarea {
 
 .page-shell {
   position: relative;
+  width: 100%;
   width: min(100%, 520px);
   min-height: 100vh;
   margin: 0 auto;
@@ -46,7 +47,9 @@ textarea {
 
 .hero {
   position: relative;
+  min-height: 300px;
   min-height: clamp(300px, 45vh, 410px);
+  padding: 28px 22px 24px;
   padding: max(28px, env(safe-area-inset-top)) 22px 24px;
   display: flex;
   flex-direction: column;
@@ -65,7 +68,9 @@ textarea {
   position: absolute;
   z-index: 1;
   bottom: 60px;
+  right: 8px;
   right: clamp(8px, 3vw, 18px);
+  width: 140px;
   width: clamp(140px, 38vw, 180px);
   height: auto;
   pointer-events: none;
