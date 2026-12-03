@@ -25,8 +25,6 @@
     { "date": "2026-12-19", "time": "14:30", "show": "午夜调查局", "role": "局长", "venue": "开心麻花A99剧场", "status": "normal" },
     { "date": "2026-12-19", "time": "19:30", "show": "午夜调查局", "role": "局长", "venue": "开心麻花A99剧场", "status": "normal" },
     { "date": "2026-12-20", "time": "19:30", "show": "午夜调查局", "role": "局长", "venue": "开心麻花A99剧场", "status": "normal" },
-    { "date": "2026-12-31", "time": "20:30", "show": "午夜调查局", "role": "局长", "venue": "开心麻花A99剧场", "status": "normal" },
-    { "date": "2027-01-03", "time": "14:30", "show": "乌龙山伯爵", "role": "K哥", "venue": "地质礼堂", "status": "normal" },
-    { "date": "2027-01-03", "time": "19:30", "show": "午夜调查局", "role": "局长", "venue": "", "status": "normal" }
+    { "date": "2026-12-31", "time": "20:30", "show": "午夜调查局", "role": "局长", "venue": "开心麻花A99剧场", "status": "normal" }
   ]
 }
