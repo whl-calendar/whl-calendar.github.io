@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#151310" />
+    <title>王浩龙 · 演出日历</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p id="hero-month" class="eyebrow">DECEMBER · 2026</p>
+          <h1>王浩龙</h1>
+          <p class="hero-subtitle">演出日历</p>
+        </div>
+        <div class="month-summary" aria-label="本月演出统计">
+          <span><strong id="show-day-count">10</strong> 演出日</span>
+          <i aria-hidden="true"></i>
+          <span><strong id="show-count">13</strong> 场演出</span>
+        </div>
+      </header>
+
+      <section class="calendar-section" aria-labelledby="calendar-title">
+        <div class="calendar-heading">
+          <div>
+            <p class="section-kicker">PERFORMANCE CALENDAR</p>
+            <h2 id="calendar-title">2026年12月</h2>
+          </div>
+          <div class="calendar-actions">
+            <button id="prev-month" class="month-button" type="button" aria-label="上个月" title="上个月">‹</button>
+            <button id="next-month" class="month-button" type="button" aria-label="下个月" title="下个月">›</button>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <label for="show-filter">剧目</label>
+          <select id="show-filter">
+            <option value="all">全部剧目</option>
+          </select>
+          <div id="show-legend" class="legend" aria-label="剧目颜色图例"></div>
+        </div>
+
+        <div class="weekdays" aria-hidden="true">
+          <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+        </div>
+        <div id="calendar" class="calendar-grid" aria-label="2026年12月日历"></div>
+
+        <div class="performance-detail" aria-live="polite">
+          <div class="detail-date">
+            <span id="detail-month">12月</span>
+            <strong id="detail-day">04</strong>
+          </div>
+          <div class="detail-copy">
+            <p id="detail-weekday">星期五</p>
+            <div id="detail-times" class="time-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <span>王浩龙演出排期</span>
+        <span id="last-updated">最近更新</span>
+      </footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
