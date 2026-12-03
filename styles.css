@@ -160,7 +160,7 @@ h1 {
 
 .filter-row {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: 9px;
   align-items: center;
   margin: -5px 0 14px;
@@ -184,18 +184,28 @@ h1 {
 
 .legend {
   display: flex;
+  grid-column: 1 / -1;
   align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
   gap: 6px;
-  margin-bottom: 4px;
+  margin-top: -2px;
   color: var(--muted);
   font-size: 10px;
 }
 
-.legend span {
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.legend-dot,
+.show-marker {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--show-color, var(--accent));
 }
 
 .weekdays,
@@ -246,24 +256,13 @@ h1 {
   background: linear-gradient(180deg, rgba(215, 168, 77, 0.06), rgba(215, 168, 77, 0.12));
 }
 
-.calendar-day.has-show::after {
-  content: "";
+.show-markers {
   position: absolute;
   bottom: 8px;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 3px rgba(215, 168, 77, 0.1);
-}
-
-.calendar-day.double-show::before {
-  content: "双场";
-  position: absolute;
-  right: 3px;
-  bottom: 5px;
-  color: var(--accent);
-  font-size: 7px;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
 }
 
 .calendar-day.selected {
@@ -272,13 +271,8 @@ h1 {
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
 }
 
-.calendar-day.selected::after {
-  background: #17130d;
-  box-shadow: none;
-}
-
-.calendar-day.selected::before {
-  color: rgba(23, 19, 13, 0.72);
+.calendar-day.selected .show-marker {
+  box-shadow: 0 0 0 1px rgba(23, 19, 13, 0.5);
 }
 
 .calendar-day.today .day-number {
@@ -361,7 +355,7 @@ h1 {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--show-color, var(--accent));
 }
 
 footer {

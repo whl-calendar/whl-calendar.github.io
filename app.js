@@ -3,6 +3,7 @@ const monthNames = [
   "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER",
 ];
 const weekdays = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+const showPalette = ["#d7a84d", "#bd7058", "#7f91a6", "#9b778b", "#c09a72", "#a85f66"];
 
 const calendar = document.querySelector("#calendar");
 const calendarTitle = document.querySelector("#calendar-title");
@@ -12,6 +13,7 @@ const detailDay = document.querySelector("#detail-day");
 const detailWeekday = document.querySelector("#detail-weekday");
 const detailTimes = document.querySelector("#detail-times");
 const showFilter = document.querySelector("#show-filter");
+const showLegend = document.querySelector("#show-legend");
 const prevButton = document.querySelector("#prev-month");
 const nextButton = document.querySelector("#next-month");
 const showDayCount = document.querySelector("#show-day-count");
@@ -22,9 +24,14 @@ let scheduleData;
 let availableMonths = [];
 let currentMonthIndex = 0;
 let selectedShow = "all";
+let showColors = new Map();
 
 function monthKey(dateText) {
   return dateText.slice(0, 7);
+}
+
+function localMonthKey(date = new Date()) {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
 }
 
 function eventsForCurrentMonth() {
@@ -63,6 +70,7 @@ function showDetail(day, button, events) {
       const info = document.createElement("p");
       wrapper.className = "detail-event";
       time.className = "show-time";
+      time.style.setProperty("--show-color", showColors.get(event.show));
       time.textContent = event.time;
       info.className = "event-name";
       info.textContent = `《${event.show}》${event.role ? ` · ${event.role}` : ""}${event.venue ? ` · ${event.venue}` : ""}`;
@@ -87,6 +95,7 @@ function renderCalendar() {
   let firstShowDay = null;
 
   calendar.replaceChildren();
+  calendar.setAttribute("aria-label", `${year}年${month}月日历`);
   calendarTitle.textContent = `${year}年${month}月`;
   heroMonth.textContent = `${monthNames[monthIndex]} · ${year}`;
   showCount.textContent = filteredEvents.length;
@@ -114,8 +123,18 @@ function renderCalendar() {
 
     if (dayEvents?.length) {
       button.classList.add("has-show");
-      if (dayEvents.length > 1) button.classList.add("double-show");
-      button.setAttribute("aria-label", `${month}月${day}日，${dayEvents.map((event) => event.time).join("、")}`);
+      const markers = document.createElement("span");
+      const dayShows = [...new Set(dayEvents.map((event) => event.show))];
+      markers.className = "show-markers";
+      markers.setAttribute("aria-hidden", "true");
+      dayShows.forEach((show) => {
+        const marker = document.createElement("i");
+        marker.className = "show-marker";
+        marker.style.setProperty("--show-color", showColors.get(show));
+        markers.append(marker);
+      });
+      button.append(markers);
+      button.setAttribute("aria-label", `${month}月${day}日，${dayEvents.map((event) => `${event.time}《${event.show}》`).join("、")}`);
       button.addEventListener("click", () => showDetail(day, button, dayEvents));
       if (!firstShowButton) {
         firstShowButton = button;
@@ -140,11 +159,19 @@ function renderCalendar() {
 
 function buildFilters() {
   const shows = [...new Set(scheduleData.events.map((event) => event.show))].sort();
+  showColors = new Map(shows.map((show, index) => [show, showPalette[index % showPalette.length]]));
   shows.forEach((show) => {
     const option = document.createElement("option");
+    const legendItem = document.createElement("span");
+    const legendDot = document.createElement("i");
     option.value = show;
     option.textContent = show;
+    legendItem.className = "legend-item";
+    legendDot.className = "legend-dot";
+    legendDot.style.setProperty("--show-color", showColors.get(show));
+    legendItem.append(legendDot, show);
     showFilter.append(option);
+    showLegend.append(legendItem);
   });
 }
 
@@ -152,7 +179,12 @@ async function start() {
   const response = await fetch("schedules.json");
   if (!response.ok) throw new Error("排期数据加载失败");
   scheduleData = await response.json();
-  availableMonths = [...new Set(scheduleData.events.map((event) => monthKey(event.date)))].sort();
+  const thisMonth = localMonthKey();
+  availableMonths = [...new Set([
+    ...scheduleData.events.map((event) => monthKey(event.date)),
+    thisMonth,
+  ])].sort();
+  currentMonthIndex = availableMonths.indexOf(thisMonth);
   lastUpdated.textContent = `更新于 ${scheduleData.updatedAt}`;
   buildFilters();
   renderCalendar();
