@@ -284,6 +284,16 @@ h1 {
   justify-content: center;
 }
 
+.calendar-day.double-show::before {
+  content: "双场";
+  position: absolute;
+  right: 3px;
+  bottom: 5px;
+  color: var(--accent);
+  font-size: 8px;
+  font-weight: 600;
+}
+
 .calendar-day.selected {
   color: #17130d;
   background: var(--accent);
@@ -292,6 +302,10 @@ h1 {
 
 .calendar-day.selected .show-marker {
   box-shadow: 0 0 0 1px rgba(23, 19, 13, 0.5);
+}
+
+.calendar-day.selected.double-show::before {
+  color: rgba(23, 19, 13, 0.72);
 }
 
 .calendar-day.today .day-number {
