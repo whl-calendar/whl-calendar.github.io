@@ -49,8 +49,7 @@ textarea {
 
 .hero {
   position: relative;
-  min-height: 300px;
-  min-height: clamp(300px, 45vh, 410px);
+  min-height: 280px;
   padding: 28px 22px 24px;
   padding: max(28px, env(safe-area-inset-top)) 22px 24px;
   display: flex;
@@ -69,7 +68,8 @@ textarea {
 .hero-avatar {
   position: absolute;
   z-index: 1;
-  bottom: 60px;
+  top: 30px;
+  bottom: auto;
   right: 8px;
   right: clamp(8px, 3vw, 18px);
   width: 140px;
