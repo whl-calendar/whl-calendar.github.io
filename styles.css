@@ -260,13 +260,15 @@ h1 {
   position: relative;
   display: flex;
   min-width: 0;
-  height: 52px;
-  padding: 7px 5px;
+  height: auto;
+  min-height: 60px;
+  padding: 7px 3px;
   border: 0;
   border-right: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  align-items: flex-start;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
   color: rgba(244, 240, 232, 0.46);
   background: transparent;
   appearance: none;
@@ -284,9 +286,8 @@ h1 {
 }
 
 .show-markers {
-  position: absolute;
-  bottom: 7px;
   display: flex;
+  margin-top: auto;
   gap: 4px;
   align-items: center;
   justify-content: center;
@@ -304,7 +305,6 @@ h1 {
 }
 
 .calendar-day.double-show .show-markers {
-  bottom: 5px;
   flex-direction: column;
   gap: 4px;
 }
@@ -428,12 +428,8 @@ footer {
   }
 
   .calendar-day {
-    height: auto;
     min-height: 64px;
     padding: 8px 3px 7px;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
   }
 
   .day-number {
@@ -450,11 +446,6 @@ footer {
     gap: 4px;
     font-size: 9px;
     line-height: 1.1;
-  }
-
-  .show-markers {
-    position: static;
-    margin-top: auto;
   }
 
   .calendar-day.double-show .show-markers {
