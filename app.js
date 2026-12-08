@@ -72,6 +72,13 @@ function showDetail(day, button, events) {
   detailMonth.textContent = `${month}月`;
   detailDay.textContent = String(day).padStart(2, "0");
   detailWeekday.textContent = weekdays[new Date(year, month - 1, day).getDay()];
+  if (!events.length) {
+    const emptyMessage = document.createElement("p");
+    emptyMessage.className = "no-show-message";
+    emptyMessage.textContent = "当日暂无演出";
+    replaceElementChildren(detailTimes, [emptyMessage]);
+    return;
+  }
   replaceElementChildren(
     detailTimes,
     events.map((event) => {
@@ -159,8 +166,13 @@ function renderCalendar() {
         firstShowDay = day;
       }
     } else {
-      button.disabled = true;
-      button.setAttribute("aria-label", isCurrentMonth ? `${month}月${day}日，无演出` : `${day}日，非本月`);
+      if (isCurrentMonth) {
+        button.setAttribute("aria-label", `${month}月${day}日，无演出`);
+        button.addEventListener("click", () => showDetail(day, button, []));
+      } else {
+        button.disabled = true;
+        button.setAttribute("aria-label", `${day}日，非本月`);
+      }
     }
     calendar.appendChild(button);
   }

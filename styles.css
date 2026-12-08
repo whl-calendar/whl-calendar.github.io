@@ -271,6 +271,7 @@ h1 {
 }
 
 .calendar-day.current-month {
+  cursor: pointer;
   color: rgba(244, 240, 232, 0.88);
 }
 
@@ -387,6 +388,12 @@ h1 {
   gap: 8px;
 }
 
+.no-show-message {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
 .show-time {
   display: inline-flex;
   align-items: center;
@@ -410,6 +417,42 @@ footer {
   color: rgba(244, 240, 232, 0.35);
   background: #151310;
   font-size: 9px;
+}
+
+@media (max-width: 520px) {
+  .calendar-section {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .calendar-day {
+    height: 60px;
+    padding-top: 8px;
+  }
+
+  .day-number {
+    font-size: 15px;
+  }
+
+  .show-marker {
+    width: 7px;
+    height: 7px;
+  }
+
+  .show-marker-item {
+    gap: 4px;
+    font-size: 9px;
+    line-height: 1.1;
+  }
+
+  .show-markers {
+    bottom: 9px;
+  }
+
+  .calendar-day.double-show .show-markers {
+    bottom: 6px;
+    gap: 5px;
+  }
 }
 
 @media (min-width: 521px) {
