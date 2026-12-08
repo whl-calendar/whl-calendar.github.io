@@ -1,13 +1,8 @@
-const monthNames = [
-  "JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE",
-  "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER",
-];
 const weekdays = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
 const showPalette = ["#d7a84d", "#bd7058", "#7f91a6", "#9b778b", "#c09a72", "#a85f66"];
 
 const calendar = document.querySelector("#calendar");
 const calendarTitle = document.querySelector("#calendar-title");
-const heroMonth = document.querySelector("#hero-month");
 const detailMonth = document.querySelector("#detail-month");
 const detailDay = document.querySelector("#detail-day");
 const detailWeekday = document.querySelector("#detail-weekday");
@@ -115,7 +110,6 @@ function renderCalendar() {
   clearElement(calendar);
   calendar.setAttribute("aria-label", `${year}年${month}月日历`);
   calendarTitle.textContent = `${year}年${month}月`;
-  heroMonth.textContent = `${monthNames[monthIndex]} · ${year}`;
   showCount.textContent = filteredEvents.length;
   showDayCount.textContent = Object.keys(eventsByDay).length;
   prevButton.disabled = currentMonthIndex === 0;
