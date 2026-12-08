@@ -136,14 +136,20 @@ function renderCalendar() {
       button.classList.add("has-show");
       if (dayEvents.length > 1) button.classList.add("double-show");
       const markers = document.createElement("span");
-      const dayShows = [...new Set(dayEvents.map((event) => event.show))];
       markers.className = "show-markers";
       markers.setAttribute("aria-hidden", "true");
-      dayShows.forEach((show) => {
+      dayEvents.forEach((event) => {
+        const markerItem = document.createElement("span");
         const marker = document.createElement("i");
+        const markerTime = document.createElement("span");
+        markerItem.className = "show-marker-item";
         marker.className = "show-marker";
-        marker.style.setProperty("--show-color", showColors.get(show));
-        markers.appendChild(marker);
+        marker.style.setProperty("--show-color", showColors.get(event.show));
+        markerTime.className = "show-marker-time";
+        markerTime.textContent = event.time;
+        markerItem.appendChild(marker);
+        markerItem.appendChild(markerTime);
+        markers.appendChild(markerItem);
       });
       button.appendChild(markers);
       button.setAttribute("aria-label", `${month}月${day}日，${dayEvents.map((event) => `${event.time}《${event.show}》`).join("、")}`);
@@ -173,6 +179,8 @@ function buildFilters() {
   const shows = [...new Set(scheduleData.events.map((event) => event.show))].sort();
   showColors = new Map(shows.map((show, index) => [show, showPalette[index % showPalette.length]]));
   shows.forEach((show) => {
+    const showEvents = scheduleData.events.filter((event) => event.show === show);
+    const role = showEvents.length ? showEvents[0].role : "";
     const option = document.createElement("option");
     const legendItem = document.createElement("span");
     const legendDot = document.createElement("i");
@@ -182,7 +190,7 @@ function buildFilters() {
     legendDot.className = "legend-dot";
     legendDot.style.setProperty("--show-color", showColors.get(show));
     legendItem.appendChild(legendDot);
-    legendItem.appendChild(document.createTextNode(show));
+    legendItem.appendChild(document.createTextNode(`${show}${role ? ` · ${role}` : ""}`));
     showFilter.appendChild(option);
     showLegend.appendChild(legendItem);
   });

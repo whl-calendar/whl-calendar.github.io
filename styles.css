@@ -282,21 +282,28 @@ h1 {
 
 .show-markers {
   position: absolute;
-  bottom: 8px;
+  bottom: 7px;
   display: flex;
   gap: 4px;
   align-items: center;
   justify-content: center;
 }
 
-.calendar-day.double-show::before {
-  content: "双场";
-  position: absolute;
-  right: 3px;
-  bottom: 5px;
-  color: var(--accent);
+.show-marker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--muted);
   font-size: 8px;
-  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.calendar-day.double-show .show-markers {
+  bottom: 5px;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .calendar-day.selected {
@@ -309,7 +316,7 @@ h1 {
   box-shadow: 0 0 0 1px rgba(23, 19, 13, 0.5);
 }
 
-.calendar-day.selected.double-show::before {
+.calendar-day.selected .show-marker-item {
   color: rgba(23, 19, 13, 0.72);
 }
 
